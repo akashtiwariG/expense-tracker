@@ -1,10 +1,18 @@
-from flask import Flask
+from flask import Flask   
+from app.config import Config   
 
-def create_app():
-    app=Flask(__name__)
-
-    @app.get("/health")
-    def health():
-        return {"status":"ok"}
+def create_app(config_class= Config) -> Flask:     
+    app = Flask(__name__)     
+    app.config.from_object(config_class)     
+    app.json.sort_keys = False       
     
-    return app
+    from app.auth.routes import bp as auth_bp
+    from app.expenses.routes import bp as expenses_bp     
+    
+    app.register_blueprint(auth_bp)     
+    app.register_blueprint(expenses_bp)       
+    
+    @app.get("/health")     
+    def health():         
+        return {"status": "ok"}       
+    return app            
