@@ -1,5 +1,5 @@
 
-.PHONY: run routes health     
+.PHONY: run routes health shell    
 
 APP  ?= app 
 HOST ?= 127.0.0.1 
@@ -13,7 +13,11 @@ help:
 	@echo "  secret - Generate a JWT secret"   
 	
 run:     
-		uv run --env-file .env flask --app $(APP) run --debug --host $(HOST) --port $(PORT)   
+		uv run --env-file .env flask --app $(APP) run --debug --host $(HOST) --port $(PORT)
+
+shell:## Interactive Flask shell with app context + .env    
+		uv run --env-file .env flask --app $(APP) shell
+
 		
 routes:     
 		uv run flask --app $(APP) routes     
