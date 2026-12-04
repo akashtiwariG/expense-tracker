@@ -1,6 +1,7 @@
 from email_validator import validate_email, EmailNotValidError 
 from zxcvbn import zxcvbn 
-import requests   
+import requests  
+ 
 MIN_PASSWORD_LEN = 8 
 MAX_PASSWORD_LEN = 72  # bcrypt-friendly; hash column (String(255)) stores the hash, not this MIN_STRENGTH_SCORE = 3  # zx  
 
