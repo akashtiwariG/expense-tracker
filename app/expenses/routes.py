@@ -15,8 +15,9 @@ DEMO_EMAIL = "demo@example.com"
 def use_demo_user():    
     user = db.session.execute(db.select(User).filter_by(email=DEMO_EMAIL)).scalar_one_or_none()     
     if user is None:         
-        user = User(email=DEMO_EMAIL, password="demo_password")         
+        user = User(email=DEMO_EMAIL, password_hash="demo_password")         
         db.session.add(user) 
+        db.session.commit()
     g.user=user
 
 @bp.get("") 
