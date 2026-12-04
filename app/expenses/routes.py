@@ -4,14 +4,12 @@ from flask import Blueprint, g, request, url_for
 from app.errors import validation_error 
 from app.extensions import db 
 from app.models import Expense, User 
-from app.validators import validate_expenses     
+from app.validators import validate_expense 
 
 bp = Blueprint("expenses", __name__, url_prefix="/expenses")     
 DEMO_EMAIL = "demo@example.com"
 
-@bp.get("") 
-def list_expense():     
-    return {"count": 0, "expenses": []}  
+
 
 @bp.before_request 
 def use_demo_user():    
@@ -28,7 +26,7 @@ def list_expense():
 
 @bp.post("") 
 def create_expense():
-    clean, errors = validate_expenses(request.get_json(silent=True))     
+    clean, errors = validate_expense(request.get_json(silent=True))     
     if errors:         
         return validation_error(errors)     
     expense=Expense(user_id=g.user.id, **clean)     
@@ -44,7 +42,7 @@ def get_expense(expense_id):
 @bp.put("/<int:expense_id>") 
 def update_expense(expense_id):     
     expense = db.get_or_404(Expense, expense_id)     
-    clean, errors = validate_expenses(request.get_json(silent=True))     
+    clean, errors = validate_expense(request.get_json(silent=True))     
     if errors:         
         return validation_error(errors)     
     for key, value in clean.items():         
