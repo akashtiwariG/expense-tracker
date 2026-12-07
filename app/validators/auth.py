@@ -4,7 +4,7 @@ import requests
  
 MIN_PASSWORD_LEN = 8 
 MAX_PASSWORD_LEN = 72  # bcrypt-friendly; hash column (String(255)) stores the hash, not this MIN_STRENGTH_SCORE = 3  # zx  
-
+MIN_STRENGTH_SCORE = 1
 def validate_credentials(data, *, check_strength: bool = False) -> tuple[dict, dict]:       
     if not isinstance(data, dict):         
         raise ValueError("data must be a dict")       
@@ -12,7 +12,7 @@ def validate_credentials(data, *, check_strength: bool = False) -> tuple[dict, d
     
     # Validate email     
     email = data.get("email")
-    EMAIL_RE.match(email.strip())     
+    #EMAIL_RE.match(email.strip())     
     if not isinstance(email, str) or not email.strip():         
         errors["email"] = "Email must be a valid string"     
     else:         
