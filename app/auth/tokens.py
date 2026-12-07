@@ -6,7 +6,7 @@ ALGORITHM = "HS256"
 def create_token(user_id: int)-> str:     
     """Create a JWT token for the given user ID."""     
     now = dt.datetime.now(dt.UTC)     
-    payload = { "sub": user_id,         
+    payload = { "sub": str(user_id),         
             "iat": now,    
             "exp": now + dt.timedelta(minutes=current_app.config["JWT_EXPIRES_MINUTES"])  # Token expires in 7 days     
             }     
