@@ -9,13 +9,16 @@ def create_app(config_class= Config) -> Flask:
     app.config.from_object(config_class)     
     app.json.sort_keys = False       
     
+    from app.errors import register_error_handler 
+    register_error_handler(app=app)
+    
+
     #   Initialize the database     
     _init_database(app)   
     
     #   Register the Blueprints     
     _register_blueprints(app)   
     
-    #   Register the health check endpoint     
     _register_health(app)
     
     return app
