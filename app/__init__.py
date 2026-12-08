@@ -8,9 +8,11 @@ def create_app(config_class= Config) -> Flask:
     app = Flask(__name__)     
     app.config.from_object(config_class)     
     app.json.sort_keys = False       
-    
+
     from app.errors import register_error_handler 
-    register_error_handler(app=app)
+    from app.middleware import register_middelware 
+    register_error_handler(app=app) 
+    register_middelware(app=app)
     
 
     #   Initialize the database     
